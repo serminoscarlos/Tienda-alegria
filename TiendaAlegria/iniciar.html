@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iniciar Sesión</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      width: 300px;
+    }
+
+    input {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      background: #ef2122;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <form id="login-form">
+    <h2>Iniciar Sesión</h2>
+    <input type="text" id="nombre" placeholder="Nombre de usuario" required />
+    <input type="password" id="password" placeholder="Contraseña" required />
+    <button type="submit">Entrar</button>
+    <p class="register-link-text">¿No tienes cuenta? <a href="registro.html" class="register-link">Registrarse</a></p>
+
+  </form>
+
+  <script>
+document.getElementById('login-form').addEventListener('submit', e => {
+    e.preventDefault();
+
+    const nombreIngresado = document.getElementById('nombre').value.trim();
+    const passwordIngresado = document.getElementById('password').value.trim();
+
+    const usuarioJSON = localStorage.getItem('usuario');
+    if (!usuarioJSON) {
+        alert("No hay usuarios registrados. Por favor regístrate.");
+        return;
+    }
+
+    const usuario = JSON.parse(usuarioJSON);
+
+    if (nombreIngresado === usuario.nombre && passwordIngresado === usuario.password) {
+        alert("Inicio de sesión exitoso");
+        // Guardar sesión real si quieres
+        localStorage.setItem('session', JSON.stringify({ nombre: usuario.nombre }));
+        window.location.href = "index.html";
+    } else {
+        alert("Nombre o contraseña incorrectos");
+    }
+});
+
+  </script>
+
+</body>
+
+</html>
+

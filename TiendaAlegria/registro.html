@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registrarse</title>
+  
+</head>
+<style>
+
+body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      width: 300px;
+    }
+
+    input {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      background: #50b948;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+  
+</style>
+
+<body>
+
+  <form id="register-form">
+    <h2>Crear Cuenta</h2>
+    <input type="text" id="nombre-reg" placeholder="Nombre de usuario" required />
+    <input type="password" id="password-reg" placeholder="Contraseña" required />
+    <button type="submit">Registrarse</button>
+    <p class="login-link-text">¿Ya tienes cuenta? <a href="iniciar.html" class="login-link">Iniciar sesión</a></p>
+
+  </form>
+
+  <script>
+document.getElementById('register-form').addEventListener('submit', e => {
+    e.preventDefault();
+
+    const nombre = document.getElementById('nombre-reg').value.trim();
+    const password = document.getElementById('password-reg').value.trim();
+
+    if (!nombre || !password) {
+        alert("Por favor complete todos los campos");
+        return;
+    }
+
+    localStorage.setItem('usuario', JSON.stringify({ nombre, password }));
+    alert("Registro exitoso, ahora inicia sesión");
+    window.location.href = "iniciar.html";
+});
+  </script>
+
+</body>
+
+</html>

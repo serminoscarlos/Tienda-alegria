@@ -1,0 +1,230 @@
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #b4b1b1;
+  margin: 0;
+}
+.top-bar {
+  background: #50b948;
+  color: #fff;
+  text-align: center;
+  padding: 8px;
+  font-size: 14px;
+}
+header {
+  background: #ef2122;
+  padding: 10px 0;
+  color: #fff;
+  position: relative;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  margin-left: 30px;
+}
+.logo img {
+  height: 50px;
+  margin-right: 10px;
+}
+.site-title {
+  font-size: 2rem;
+  font-weight: bold;
+}
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+.menu a:hover, .menu .active {
+  background: #d81414;
+  color: #fff;
+}
+.search-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.search-bar input {
+  width: 350px;
+  padding: 8px 10px;
+  border-radius: 30px;
+  border: none;
+  margin-right: 8px;
+  font-size: 16px;
+}
+.search-bar button {
+  background: #fff;
+  border: none;
+  color: #ef2122;
+  font-size: 1.5rem;
+  padding: 8px 10px;
+  border-radius: 50%;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.promo-banner {
+  background: linear-gradient(90deg, #ff7700 70%, #ffa100 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 50px;
+  border-radius: 20px;
+  margin: 30px auto;
+  max-width: 1100px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+.promo-banner-left {
+  max-width: 340px;
+}
+.promo-banner-left h1 {
+  font-size: 2.7rem;
+  margin: 0 0 10px 0;
+  font-weight: bold;
+}
+.promo-banner-left p {
+  font-size: 2.2rem;
+  margin: 0 0 8px 0;
+  font-weight: bold;
+}
+.promo-banner-left span {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffe600;
+}
+.promo-giraffe {
+  height: 150px;
+  margin-left: 10px;
+}
+.products-bar {
+  background: #fff;
+  padding: 16px 0;
+  margin-bottom: 15px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  max-width: 1100px;
+  margin: -30px auto 15px auto;
+}
+.brands {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.brands img {
+  height: 35px;
+}
+.products-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+.products-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto 40px auto;
+  background: #fff;
+  padding: 28px;
+  border-radius: 18px;
+}
+.product-card {
+  background: #f3f3f3;
+  border-radius: 13px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 10px 15px 10px;
+  position: relative;
+}
+.offer-label {
+  font-size: 0.95rem;
+  background: #ef2122;
+  color: #ffe600;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-weight: bold;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+.product-card img {
+  height: 90px;
+  margin: 10px;
+  border-radius: 8px;
+  background: #fff;
+  padding: 3px;
+}
+.product-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  margin: 6px 0 3px 0;
+}
+.product-price {
+  color: #ef2122;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.add-cart-btn {
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  font-size: 1rem;
+  border-radius: 7px;
+  padding: 8px 20px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+.add-cart-btn:hover {
+  background: #388e3c;
+}
+#juguetesCarousel .carousel-item img {
+  max-height: 400px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+@media (max-width: 768px) {
+  .promo-banner, .products-bar, .products-list {
+    max-width: 97vw;
+    padding: 12px;
+  }
+  .promo-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px;
+  }
+  .promo-giraffe {
+    height: 80px;
+  }
+  .brands img {
+    height: 25px;
+  }
+  .menu {
+    gap: 10px;
+  }
+  .search-bar input {
+    width: 70vw;
+    max-width: 350px;
+  }
+  #juguetesCarousel .product-name {
+    color: #000000 !important; /* o el color que prefieras */
+  }
+}
